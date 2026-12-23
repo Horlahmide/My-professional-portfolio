@@ -31,6 +31,19 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
     },
   ];
 
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const currentIndex = tabs.findIndex((t) => t.id === activeTab);
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      const nextTab = tabs[(currentIndex + 1) % tabs.length];
+      if (nextTab) setActiveTab(nextTab.id);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      const prevTab = tabs[(currentIndex - 1 + tabs.length) % tabs.length];
+      if (prevTab) setActiveTab(prevTab.id);
+    }
+  };
+
   return (
     <article className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col justify-center gap-4">
       {/* Top Return & Title Header */}
@@ -111,6 +124,7 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
           <div
             role="tablist"
             aria-label="Case study sections"
+            onKeyDown={handleTabKeyDown}
             className="flex flex-wrap items-center gap-1.5"
           >
             {tabs.map((tab) => {
@@ -118,11 +132,13 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
               return (
                 <button
                   key={tab.id}
+                  id={`case-tab-${tab.id}`}
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  aria-controls={`case-panel-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                  className={`min-h-10 cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium transition-all sm:min-h-0 sm:py-1.5 ${
                     selected
                       ? "glass-btn-primary"
                       : "glass-btn-secondary text-muted hover:text-ink"
@@ -134,7 +150,12 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
             })}
           </div>
 
-          <div className="min-h-[220px] space-y-3.5">
+          <div
+            id={`case-panel-${activeTab}`}
+            role="tabpanel"
+            aria-labelledby={`case-tab-${activeTab}`}
+            className="min-h-[220px] space-y-3.5"
+          >
             {activeTab === "overview" && (
               <>
                 <div className="space-y-1">

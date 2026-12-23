@@ -27,9 +27,25 @@ export async function generateMetadata({
     return { title: "Project Not Found" };
   }
 
+  const images = project.media?.src
+    ? [{ url: project.media.src, alt: project.media.alt }]
+    : undefined;
+
   return {
     title: project.title,
     description: project.shortDescription,
+    openGraph: {
+      title: `${project.title} — ${project.subtitle}`,
+      description: project.shortDescription,
+      type: "article",
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${project.subtitle}`,
+      description: project.shortDescription,
+      images: project.media?.src ? [project.media.src] : undefined,
+    },
   };
 }
 

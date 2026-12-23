@@ -7,7 +7,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ProjectPreviewMedia } from "@/components/projects/ProjectPreviewMedia";
@@ -71,6 +71,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
   // Keyboard Left/Right navigation
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.key === "ArrowLeft") {
         handlePrev();
       } else if (e.key === "ArrowRight") {
@@ -116,7 +117,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
       {/* Zero-Scroll Glassmorphic Editorial Stage */}
       <div className="glass-panel relative overflow-hidden rounded-3xl p-4 sm:p-6">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={activeProject.slug}
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -219,12 +220,12 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
                 )}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
 
         {/* Subtle Auto-Advance Progress Line */}
         {isActivelyTimerRunning && (
-          <motion.div
+          <m.div
             key={`progress-${activeIndex}`}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}

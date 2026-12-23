@@ -90,7 +90,7 @@ export function AboutTabs() {
               ))}
             </div>
 
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-surface p-5 backdrop-blur-md lg:col-span-5">
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-surface p-5 lg:col-span-5">
               <div className="space-y-2">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
                   Development Philosophy
@@ -123,7 +123,7 @@ export function AboutTabs() {
               {SKILL_GROUPS.map((group) => (
                 <div
                   key={group.id}
-                  className="rounded-2xl border border-border-subtle bg-surface p-4 backdrop-blur-md"
+                  className="rounded-2xl border border-border-subtle bg-surface p-4"
                 >
                   <h2 className="font-mono text-[11px] uppercase tracking-wider text-accent">
                     {group.category}
@@ -178,7 +178,7 @@ export function AboutTabs() {
               {PROFILE.approach.map((stage) => (
                 <li
                   key={stage.number}
-                  className="flex flex-col justify-between gap-2 rounded-2xl border border-border-subtle bg-surface p-4 backdrop-blur-md"
+                  className="flex flex-col justify-between gap-2 rounded-2xl border border-border-subtle bg-surface p-4"
                 >
                   <span className="font-mono text-xs font-semibold text-accent">
                     {stage.number}

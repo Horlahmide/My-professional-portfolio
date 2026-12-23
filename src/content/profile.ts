@@ -6,8 +6,8 @@ export const PROFILE: ProfileContent = {
   title: "Software Developer",
   location: "Nigeria · Remote-ready",
   availabilityLabel: "Open to roles",
-  cvPath: "/cv/Ayoola-Samuel-CV.pdf",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "ayoolasamuel.dev@gmail.com",
+  cvPath: "/cv/Ayoola-Samuel-Resume.pdf",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
   hero: {
     greeting: "Hey, I'm Ayoola Samuel",
     headline: "Software Developer",

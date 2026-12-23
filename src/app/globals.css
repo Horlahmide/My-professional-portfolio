@@ -206,10 +206,20 @@ body {
 }
 
 .grain-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  opacity: 0.52;
+  background-image: radial-gradient(
+    rgba(27, 40, 116, 0.08) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 6px 6px;
+  opacity: 0.45;
   pointer-events: none;
+}
+
+.dark .grain-overlay {
+  background-image: radial-gradient(
+    rgba(238, 242, 255, 0.07) 0.75px,
+    transparent 0.75px
+  );
 }
 
 /* ==========================================================================
@@ -220,8 +230,15 @@ body {
   background: var(--glass-panel-bg);
   border: 1px solid var(--glass-panel-border);
   box-shadow: var(--glass-panel-shadow), 0 0 0 1px var(--glass-panel-ring);
-  backdrop-filter: blur(26px) saturate(165%);
-  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+@media (min-width: 640px) {
+  .glass-panel {
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+  }
 }
 
 .glass-btn-primary {

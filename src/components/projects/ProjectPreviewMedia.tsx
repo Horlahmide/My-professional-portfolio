@@ -34,8 +34,9 @@ export function ProjectPreviewMedia({
           alt={isDecorative ? "" : media.alt}
           aria-hidden={isDecorative ? true : undefined}
           fill
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 60vw"
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
+          sizes="(max-width: 1024px) 100vw, 520px"
           onError={() => setFailed(true)}
           className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
         />

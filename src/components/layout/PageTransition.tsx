@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -13,6 +13,15 @@ export function PageTransition({ children }: PageTransitionProps) {
   const prefersReducedMotion = useReducedMotion();
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [transitionCount, setTransitionCount] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -24,18 +33,18 @@ export function PageTransition({ children }: PageTransitionProps) {
   }
 
   return (
-    <motion.div
+    <m.div
       key={transitionCount}
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: isDesktop ? 8 : 4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.3,
-        delay: 0.34,
+        duration: isDesktop ? 0.22 : 0.16,
+        delay: isDesktop ? 0.16 : 0,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="flex min-h-0 flex-1 flex-col"
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

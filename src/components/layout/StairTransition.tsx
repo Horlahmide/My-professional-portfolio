@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -27,19 +27,19 @@ export function StairTransition() {
     <div
       key={transitionCount}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 grid grid-cols-6 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-40 hidden grid-cols-6 overflow-hidden sm:grid"
     >
       {COLUMN_INDICES.map((index) => {
         // Right-to-left stagger (rightmost column leads)
         const reverseIndex = COLUMNS - 1 - index;
         return (
-          <motion.div
+          <m.div
             key={index}
             initial={{ y: "100%" }}
             animate={{ y: ["100%", "0%", "0%", "100%"] }}
             transition={{
-              duration: 0.68,
-              delay: reverseIndex * 0.04,
+              duration: 0.42,
+              delay: reverseIndex * 0.025,
               times: [0, 0.42, 0.56, 1],
               ease: [0.76, 0, 0.24, 1],
             }}

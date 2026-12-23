@@ -24,8 +24,13 @@ export function TopBar() {
           {PROFILE.availabilityLabel}
         </span>
 
-        <GlassAnchor href={PROFILE.cvPath} download variant="secondary" size="sm">
-          <span>Download CV</span>
+        <GlassAnchor
+          href={PROFILE.cvPath}
+          download="Ayoola-Samuel-Resume.pdf"
+          variant="secondary"
+          size="sm"
+        >
+          <span>Download Resume</span>
           <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
         </GlassAnchor>
       </div>

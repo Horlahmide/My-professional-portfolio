@@ -1,9 +1,11 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { ViewportFrame } from "@/components/layout/ViewportFrame";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,16 +26,30 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteTitle = "Ayoola Samuel — Software Developer";
+const siteDescription =
+  "Software developer based in Nigeria building practical full-stack web applications with TypeScript, Next.js, Node.js, and PostgreSQL.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ayoola Samuel — Software Developer",
+    default: siteTitle,
     template: "%s | Ayoola Samuel",
   },
-  description:
-    "Software developer based in Nigeria building practical full-stack web applications with TypeScript, Next.js, Node.js, and PostgreSQL.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: "Ayoola Samuel",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export const viewport: Viewport = {
@@ -62,6 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <ViewportFrame>{children}</ViewportFrame>
           </MotionProvider>
         </ThemeProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

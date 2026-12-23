@@ -16,11 +16,11 @@ function getGlassClasses(variant: GlassVariant, size: GlassSize, extra?: string)
   const sizeClass =
     variant === "icon"
       ? size === "sm"
-        ? "h-8 w-8 p-0 text-xs"
-        : "h-10 w-10 p-0 text-sm"
+        ? "h-10 w-10 p-0 text-xs sm:h-8 sm:w-8"
+        : "h-11 w-11 p-0 text-sm sm:h-10 sm:w-10"
       : size === "sm"
-        ? "px-3.5 py-1.5 text-xs"
-        : "px-5 py-2.5 text-xs sm:px-6 sm:py-2.5 sm:text-sm";
+        ? "min-h-10 px-3.5 py-2 text-xs sm:min-h-0 sm:py-1.5"
+        : "min-h-11 px-5 py-2.5 text-xs sm:min-h-0 sm:px-6 sm:py-2.5 sm:text-sm";
 
   return `${base} ${variantClass} ${sizeClass}${extra ? ` ${extra}` : ""}`;
 }

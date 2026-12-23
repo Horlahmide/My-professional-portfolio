@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
+import { Resend } from "resend";
 import { contactSchema } from "@/lib/validation/contact";
 
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB
 const MIN_HUMAN_FILL_MS = 1500;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_LIMIT_MAX_REQUESTS = 5;
-const UPSTREAM_TIMEOUT_MS = 8000;
 
+// NOTE: In-memory rate limiting protects single instances and local dev.
+// On serverless platforms with multiple cold-start instances, pair with
+// Vercel Firewall WAF rate limiting or Upstash Redis for global enforcement.
 const requestLog = new Map<string, number[]>();
 
 function getClientKey(request: Request): string {
@@ -43,7 +46,6 @@ function checkRateLimit(clientKey: string): {
   recent.push(now);
   requestLog.set(clientKey, recent);
 
-  // Opportunistic cleanup so memory stays bounded
   if (requestLog.size > 500) {
     for (const [key, timestamps] of requestLog.entries()) {
       if (timestamps.every((t) => t <= windowStart)) {
@@ -136,8 +138,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-  if (!accessKey || accessKey === "your_web3forms_access_key_here") {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const toEmail =
+    process.env.CONTACT_TO_EMAIL?.trim() ||
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    "Ayoola Samuel Portfolio <onboarding@resend.dev>";
+
+  if (!apiKey || apiKey === "re_your_resend_api_key_here" || !toEmail) {
     return NextResponse.json(
       {
         ok: false,
@@ -149,36 +158,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    const upstream = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        access_key: accessKey,
-        name,
-        email,
-        subject: `[Portfolio] ${subject}`,
-        message,
-        from_name: "Ayoola Samuel Portfolio",
-      }),
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: fromEmail,
+      to: [toEmail],
+      replyTo: email,
+      subject: `[Portfolio] ${subject}`,
+      text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
     });
 
-    if (!upstream.ok) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "Email service is temporarily unavailable. Please retry or email me directly.",
-        },
-        { status: 503 },
-      );
-    }
-
-    const upstreamData = (await upstream.json()) as { success?: boolean };
-    if (!upstreamData.success) {
+    if (error) {
       return NextResponse.json(
         {
           ok: false,
@@ -201,9 +190,9 @@ export async function POST(request: Request) {
       {
         ok: false,
         error:
-          "Connection timed out while sending your message. Your text is safe — please retry.",
+          "Email service is temporarily unavailable. Please retry or email me directly.",
       },
-      { status: 504 },
+      { status: 503 },
     );
   }
 }

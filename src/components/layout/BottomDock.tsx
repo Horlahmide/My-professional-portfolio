@@ -12,7 +12,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { PROFILE } from "@/content/profile";
 import {
   type MotionValue,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -21,7 +21,12 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { type ReactNode, useRef, useSyncExternalStore } from "react";
+import {
+  type ReactNode,
+  useEffect,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 
 const emptySubscribe = () => () => {};
 
@@ -69,27 +74,45 @@ function DockItemWrapper({
   children,
 }: DockItemWrapperProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const centerXRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const measure = () => {
+      const bounds = ref.current?.getBoundingClientRect();
+      centerXRef.current = bounds ? bounds.x + bounds.width / 2 : null;
+    };
+    measure();
+    window.addEventListener("resize", measure, { passive: true });
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   const distance = useTransform(mouseX, (val) => {
-    const bounds = ref.current?.getBoundingClientRect();
-    if (!bounds) return Infinity;
-    return val - bounds.x - bounds.width / 2;
+    if (!Number.isFinite(val)) return Infinity;
+    const centerX = centerXRef.current;
+    if (centerX === null) return Infinity;
+    return val - centerX;
   });
 
-  const sizeSync = useTransform(distance, [-110, 0, 110], [40, 56, 40]);
-  const size = useSpring(sizeSync, {
+  // GPU-composited scale + slight lift (avoids per-frame width/height reflows)
+  const scaleSync = useTransform(distance, [-110, 0, 110], [1, 1.32, 1]);
+  const liftSync = useTransform(distance, [-110, 0, 110], [0, -6, 0]);
+
+  const scale = useSpring(scaleSync, {
     mass: 0.1,
-    stiffness: 180,
-    damping: 14,
+    stiffness: 200,
+    damping: 15,
   });
-
-  const cssSize = useTransform(size, (v) => `${v}px`);
+  const y = useSpring(liftSync, {
+    mass: 0.1,
+    stiffness: 200,
+    damping: 15,
+  });
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
-      style={{ ["--dock-size" as string]: cssSize }}
-      className="group relative flex h-9 w-9 shrink-0 items-center justify-center sm:h-[var(--dock-size,40px)] sm:w-[var(--dock-size,40px)]"
+      style={{ scale, y }}
+      className="group relative flex h-11 w-11 shrink-0 origin-bottom items-center justify-center will-change-transform sm:h-10 sm:w-10"
     >
       {/* Top Tooltip (desktop hover & keyboard focus) */}
       <span
@@ -107,7 +130,7 @@ function DockItemWrapper({
           className="pointer-events-none absolute -bottom-1.5 h-1 w-1 rounded-full bg-accent"
         />
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -117,16 +140,23 @@ export function BottomDock() {
   const hydrated = useHydrated();
   const prefersReducedMotion = useReducedMotion();
   const mouseX = useMotionValue(Infinity);
+  const canMagnifyRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 640px)",
+    );
+    const sync = () => {
+      canMagnifyRef.current = mq.matches;
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReducedMotion) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-      window.innerWidth >= 640
-    ) {
-      mouseX.set(e.clientX);
-    }
+    if (prefersReducedMotion || !canMagnifyRef.current) return;
+    mouseX.set(e.clientX);
   };
 
   const handleMouseLeave = () => {
@@ -147,12 +177,12 @@ export function BottomDock() {
     "flex h-full w-full items-center justify-center rounded-full border transition-colors duration-150";
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 flex justify-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 flex justify-center px-2 sm:px-3">
       <nav
         aria-label="Primary navigation"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="glass-panel pointer-events-auto flex h-13 items-end gap-1 rounded-full px-2 py-2 sm:h-14 sm:gap-2 sm:px-2.5"
+        className="glass-panel pointer-events-auto flex h-14 items-center gap-0.5 rounded-full px-1.5 py-1.5 sm:items-end sm:gap-2 sm:px-2.5 sm:py-2"
       >
         {/* Group 1: Internal Page Routes */}
         {PAGE_LINKS.map(({ href, label, icon: Icon }) => {
@@ -175,7 +205,10 @@ export function BottomDock() {
                 }`}
                 style={{ backgroundColor: "var(--chip-bg)" }}
               >
-                <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+                <Icon
+                  className="h-[18px] w-[18px]"
+                  aria-hidden="true"
+                />
               </Link>
             </DockItemWrapper>
           );
@@ -184,7 +217,7 @@ export function BottomDock() {
         {/* Divider */}
         <div
           aria-hidden="true"
-          className="my-auto mx-0.5 h-6 w-px shrink-0 bg-border-subtle"
+          className="mx-0.5 my-auto h-6 w-px shrink-0 bg-border-subtle"
         />
 
         {/* Group 2: External Social Links */}
@@ -198,7 +231,7 @@ export function BottomDock() {
               className={`${chipBase} border-border-subtle text-body hover:border-border-strong hover:text-ink`}
               style={{ backgroundColor: "var(--chip-bg)" }}
             >
-              <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
+              <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
             </a>
           </DockItemWrapper>
         ))}
@@ -206,7 +239,7 @@ export function BottomDock() {
         {/* Divider */}
         <div
           aria-hidden="true"
-          className="my-auto mx-0.5 h-6 w-px shrink-0 bg-border-subtle"
+          className="mx-0.5 my-auto h-6 w-px shrink-0 bg-border-subtle"
         />
 
         {/* Group 3: Theme Toggle (pure CSS icon swap for zero hydration flash) */}
@@ -219,11 +252,11 @@ export function BottomDock() {
             style={{ backgroundColor: "var(--chip-bg)" }}
           >
             <Sun
-              className="hidden h-4 w-4 dark:block sm:h-[18px] sm:w-[18px]"
+              className="hidden h-[18px] w-[18px] dark:block"
               aria-hidden="true"
             />
             <Moon
-              className="block h-4 w-4 dark:hidden sm:h-[18px] sm:w-[18px]"
+              className="block h-[18px] w-[18px] dark:hidden"
               aria-hidden="true"
             />
           </button>
