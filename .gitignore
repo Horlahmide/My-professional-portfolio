@@ -1,0 +1,48 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js & build outputs
+/.next/
+/out/
+/build
+.eslintcache
+
+# Environment variables & secrets (keep .env.example tracked)
+.env*
+!.env.example
+*.pem
+
+# Testing & coverage
+/coverage
+/playwright-report
+/test-results
+
+# Debug & Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Vercel
+.vercel
+
+# Local reference planning archives (do not push)
+/Ayoola_Samuel_Portfolio_Handover_v1.0/
+/MY PERSONAL PORTFOLIO PLAN/
+/My Portfolio Plan-20261216T103253Z-1-001/

@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   1. Semantic Design Tokens — Monochrome + Cobalt Indigo + Glassmorphism
+   ========================================================================== */
+
+:root {
+  --outer-bg: #f6f8fc;
+  --canvas-bg: #f8faff;
+  --surface: rgba(255, 255, 255, 0.56);
+  --surface-solid: #ffffff;
+  --border: rgba(27, 40, 116, 0.12);
+  --border-strong: rgba(27, 40, 116, 0.24);
+
+  --ink: #1b2874;
+  --body: #334155;
+  --muted: #5b6982;
+
+  --accent: #2538a8;
+  --accent-hover: #1d2d8c;
+  --accent-fg: #ffffff;
+
+  --glow-1: rgba(74, 108, 247, 0.44);
+  --glow-2: rgba(129, 156, 255, 0.22);
+
+  --stair-bg: #1b2874;
+  --dock-bg: rgba(255, 255, 255, 0.68);
+  --chip-bg: rgba(255, 255, 255, 0.78);
+
+  /* Unified Glassmorphism Tokens (Light) */
+  --glass-panel-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  --glass-panel-border: rgba(255, 255, 255, 0.85);
+  --glass-panel-ring: rgba(27, 40, 116, 0.1);
+  --glass-panel-shadow: 0 20px 50px -16px rgba(27, 40, 116, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(27, 40, 116, 0.05);
+
+  --glass-btn-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  --glass-btn-hover: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  --glass-btn-border: rgba(255, 255, 255, 0.85);
+  --glass-btn-ring: rgba(27, 40, 116, 0.14);
+  --glass-btn-shadow: 0 6px 18px -6px rgba(27, 40, 116, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --glass-primary-bg: linear-gradient(
+    135deg,
+    rgba(46, 69, 198, 0.9) 0%,
+    rgba(27, 40, 116, 0.84) 100%
+  );
+  --glass-primary-hover: linear-gradient(
+    135deg,
+    rgba(56, 82, 218, 0.96) 0%,
+    rgba(31, 47, 134, 0.92) 100%
+  );
+  --glass-primary-border: rgba(255, 255, 255, 0.34);
+  --glass-primary-shadow: 0 10px 26px -8px rgba(37, 56, 168, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
+  --glass-pill-bg: rgba(255, 255, 255, 0.54);
+  --glass-pill-border: rgba(27, 40, 116, 0.14);
+
+  --glass-input-bg: rgba(255, 255, 255, 0.62);
+  --glass-input-border: rgba(27, 40, 116, 0.16);
+  --glass-input-focus: rgba(37, 56, 168, 0.48);
+}
+
+.dark {
+  --outer-bg: #0b0e16;
+  --canvas-bg: #0d111a;
+  --surface: rgba(20, 26, 40, 0.56);
+  --surface-solid: #151c2b;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --ink: #eef2ff;
+  --body: #cbd5e1;
+  --muted: #94a3b8;
+
+  --accent: #7c96ff;
+  --accent-hover: #96abff;
+  --accent-fg: #0b1020;
+
+  --glow-1: rgba(74, 108, 247, 0.34);
+  --glow-2: rgba(99, 102, 241, 0.15);
+
+  --stair-bg: #1c2438;
+  --dock-bg: rgba(17, 22, 34, 0.72);
+  --chip-bg: rgba(26, 33, 50, 0.8);
+
+  /* Unified Glassmorphism Tokens (Dark — luminous frosted sheen) */
+  --glass-panel-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.035) 100%
+  );
+  --glass-panel-border: rgba(255, 255, 255, 0.19);
+  --glass-panel-ring: rgba(124, 150, 255, 0.14);
+  --glass-panel-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+
+  --glass-btn-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  --glass-btn-hover: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  --glass-btn-border: rgba(255, 255, 255, 0.2);
+  --glass-btn-ring: rgba(255, 255, 255, 0.05);
+  --glass-btn-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --glass-primary-bg: linear-gradient(
+    135deg,
+    rgba(136, 161, 255, 0.92) 0%,
+    rgba(104, 132, 245, 0.82) 100%
+  );
+  --glass-primary-hover: linear-gradient(
+    135deg,
+    rgba(158, 179, 255, 0.98) 0%,
+    rgba(124, 150, 255, 0.92) 100%
+  );
+  --glass-primary-border: rgba(255, 255, 255, 0.42);
+  --glass-primary-shadow: 0 10px 28px -8px rgba(124, 150, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+  --glass-pill-bg: rgba(255, 255, 255, 0.08);
+  --glass-pill-border: rgba(255, 255, 255, 0.16);
+
+  --glass-input-bg: rgba(255, 255, 255, 0.06);
+  --glass-input-border: rgba(255, 255, 255, 0.16);
+  --glass-input-focus: rgba(124, 150, 255, 0.55);
+}
+
+@theme inline {
+  --color-outer: var(--outer-bg);
+  --color-canvas: var(--canvas-bg);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-border-subtle: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   2. Base Document & Accessibility Defaults
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--canvas-bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. Edge-to-Edge Editorial Grainy Corner Canvas
+   ========================================================================== */
+
+.grain-canvas {
+  background-color: var(--canvas-bg);
+  background-image: radial-gradient(
+    circle at 92% 96%,
+    var(--glow-1) 0%,
+    var(--glow-2) 34%,
+    transparent 66%
+  );
+  transition: background-color 200ms ease;
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   4. Unified Glassmorphism Component Utilities
+   ========================================================================== */
+
+.glass-panel {
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--glass-panel-border);
+  box-shadow: var(--glass-panel-shadow), 0 0 0 1px var(--glass-panel-ring);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+}
+
+.glass-btn-primary {
+  background: var(--glass-primary-bg);
+  border: 1px solid var(--glass-primary-border);
+  color: var(--accent-fg);
+  box-shadow: var(--glass-primary-shadow);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-btn-primary:hover {
+  background: var(--glass-primary-hover);
+  transform: translateY(-1px);
+}
+
+.glass-btn-secondary {
+  background: var(--glass-btn-bg);
+  border: 1px solid var(--glass-btn-border);
+  color: var(--ink);
+  box-shadow: var(--glass-btn-shadow), 0 0 0 1px var(--glass-btn-ring);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.glass-btn-secondary:hover {
+  background: var(--glass-btn-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.glass-pill {
+  background-color: var(--glass-pill-bg);
+  border: 1px solid var(--glass-pill-border);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.dark .glass-pill {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-input {
+  background-color: var(--glass-input-bg);
+  border: 1px solid var(--glass-input-border);
+  color: var(--ink);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.glass-input::placeholder {
+  color: var(--muted);
+}
+
+.glass-input:focus {
+  border-color: var(--glass-input-focus);
+  outline: none;
+}
+
+/* ==========================================================================
+   5. Reduced Motion Safeguards
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
