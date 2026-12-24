@@ -115,7 +115,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
       </div>
 
       {/* Zero-Scroll Glassmorphic Editorial Stage */}
-      <div className="glass-panel relative overflow-hidden rounded-3xl p-4 sm:p-6">
+      <div className="glass-panel relative overflow-hidden rounded-3xl p-4 sm:p-6 lg:flex lg:min-h-[340px] lg:items-center">
         <AnimatePresence mode="wait">
           <m.div
             key={activeProject.slug}
@@ -123,7 +123,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
             animate={{ opacity: 1, x: 0 }}
             exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -16 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-7"
+            className="grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-7"
           >
             {/* Left: Real Screenshot inside Glass Inner Frame */}
             <div className="lg:col-span-6">
@@ -169,7 +169,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
                   {activeProject.shortDescription}
                 </p>
 
-                <ul className="flex flex-wrap gap-1.5 pt-0.5">
+                <ul className="flex flex-wrap content-start gap-1.5 pt-0.5 lg:min-h-[52px]">
                   {activeProject.technologiesUsed.map((tech) => (
                     <li
                       key={tech}
@@ -241,7 +241,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
         <div
           role="tablist"
           aria-label="Choose project"
-          className="flex flex-wrap items-center gap-1.5"
+          className="glass-tablist inline-flex flex-wrap items-center gap-1 rounded-full p-1"
         >
           {projects.map((project, index) => {
             const selected = index === activeIndex;
@@ -252,10 +252,10 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => goTo(index, true)}
-                className={`cursor-pointer rounded-full px-3 py-1.5 font-mono text-xs transition-all ${
+                className={`min-h-10 cursor-pointer rounded-full px-3 py-1.5 font-mono text-xs sm:min-h-0 ${
                   selected
-                    ? "glass-btn-primary"
-                    : "glass-btn-secondary text-muted hover:text-ink"
+                    ? "glass-tab-active font-semibold"
+                    : "glass-tab"
                 }`}
               >
                 <span className="opacity-75">

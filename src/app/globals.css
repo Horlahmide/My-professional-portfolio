@@ -72,9 +72,30 @@
   --glass-pill-bg: rgba(255, 255, 255, 0.54);
   --glass-pill-border: rgba(27, 40, 116, 0.14);
 
+  --glass-subcard-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+  --glass-subcard-border: rgba(27, 40, 116, 0.11);
+  --glass-subcard-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --glass-tablist-bg: rgba(27, 40, 116, 0.055);
+  --glass-tablist-border: rgba(27, 40, 116, 0.11);
+  --glass-tab-active-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+  --glass-tab-active-border: rgba(27, 40, 116, 0.16);
+  --glass-tab-active-shadow: 0 4px 12px -4px rgba(27, 40, 116, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
   --glass-input-bg: rgba(255, 255, 255, 0.62);
   --glass-input-border: rgba(27, 40, 116, 0.16);
   --glass-input-focus: rgba(37, 56, 168, 0.48);
+  --glass-input-error-bg: rgba(254, 242, 242, 0.72);
+  --glass-input-error-border: rgba(220, 38, 38, 0.62);
 }
 
 .dark {
@@ -144,9 +165,30 @@
   --glass-pill-bg: rgba(255, 255, 255, 0.08);
   --glass-pill-border: rgba(255, 255, 255, 0.16);
 
+  --glass-subcard-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  --glass-subcard-border: rgba(255, 255, 255, 0.12);
+  --glass-subcard-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  --glass-tablist-bg: rgba(255, 255, 255, 0.055);
+  --glass-tablist-border: rgba(255, 255, 255, 0.12);
+  --glass-tab-active-bg: linear-gradient(
+    135deg,
+    rgba(124, 150, 255, 0.24) 0%,
+    rgba(124, 150, 255, 0.12) 100%
+  );
+  --glass-tab-active-border: rgba(150, 171, 255, 0.36);
+  --glass-tab-active-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
   --glass-input-bg: rgba(255, 255, 255, 0.06);
   --glass-input-border: rgba(255, 255, 255, 0.16);
   --glass-input-focus: rgba(124, 150, 255, 0.55);
+  --glass-input-error-bg: rgba(244, 63, 94, 0.08);
+  --glass-input-error-border: rgba(251, 113, 133, 0.68);
 }
 
 @theme inline {
@@ -284,6 +326,43 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+.glass-pill-muted {
+  background-color: transparent;
+  border: 1px solid var(--glass-pill-border);
+  color: var(--body);
+}
+
+.glass-subcard {
+  background: var(--glass-subcard-bg);
+  border: 1px solid var(--glass-subcard-border);
+  box-shadow: var(--glass-subcard-shadow);
+}
+
+.glass-tablist {
+  background-color: var(--glass-tablist-bg);
+  border: 1px solid var(--glass-tablist-border);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.glass-tab {
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.glass-tab:hover {
+  color: var(--ink);
+}
+
+.glass-tab-active {
+  background: var(--glass-tab-active-bg);
+  border: 1px solid var(--glass-tab-active-border);
+  color: var(--accent);
+  box-shadow: var(--glass-tab-active-shadow);
+}
+
 .glass-input {
   background-color: var(--glass-input-bg);
   border: 1px solid var(--glass-input-border);
@@ -300,6 +379,15 @@ body {
 .glass-input:focus {
   border-color: var(--glass-input-focus);
   outline: none;
+}
+
+.glass-input[aria-invalid="true"] {
+  background-color: var(--glass-input-error-bg);
+  border-color: var(--glass-input-error-border);
+}
+
+.glass-input[aria-invalid="true"]:focus {
+  border-color: var(--glass-input-error-border);
 }
 
 /* ==========================================================================

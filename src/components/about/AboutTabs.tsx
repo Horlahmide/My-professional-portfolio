@@ -48,7 +48,7 @@ export function AboutTabs() {
           role="tablist"
           aria-label="About sections"
           onKeyDown={handleKeyDown}
-          className="flex flex-wrap items-center gap-1.5"
+          className="glass-tablist inline-flex flex-wrap items-center gap-1 rounded-full p-1"
         >
           {TABS.map((tab) => {
             const selected = activeTab === tab.id;
@@ -61,10 +61,10 @@ export function AboutTabs() {
                 aria-selected={selected}
                 aria-controls={`panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                className={`min-h-10 cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium sm:min-h-0 sm:px-3.5 ${
                   selected
-                    ? "glass-btn-primary"
-                    : "glass-btn-secondary text-muted hover:text-ink"
+                    ? "glass-tab-active font-semibold"
+                    : "glass-tab"
                 }`}
               >
                 {tab.label}
@@ -75,7 +75,7 @@ export function AboutTabs() {
       </div>
 
       {/* Unified Glassmorphic Stage */}
-      <div className="glass-panel rounded-3xl p-5 sm:p-7">
+      <div className="glass-panel rounded-3xl p-5 sm:p-7 lg:flex lg:min-h-[388px] lg:flex-col lg:justify-center">
         {/* Tab 1: Overview & Philosophy */}
         {activeTab === "overview" && (
           <div
@@ -90,7 +90,7 @@ export function AboutTabs() {
               ))}
             </div>
 
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border-subtle bg-surface p-5 lg:col-span-5">
+            <div className="glass-subcard flex flex-col justify-between gap-4 rounded-2xl p-5 lg:col-span-5">
               <div className="space-y-2">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
                   Development Philosophy
@@ -123,7 +123,7 @@ export function AboutTabs() {
               {SKILL_GROUPS.map((group) => (
                 <div
                   key={group.id}
-                  className="rounded-2xl border border-border-subtle bg-surface p-4"
+                  className="glass-subcard rounded-2xl p-4"
                 >
                   <h2 className="font-mono text-[11px] uppercase tracking-wider text-accent">
                     {group.category}
@@ -150,7 +150,7 @@ export function AboutTabs() {
                 {ENGINEERING_INTERESTS.map((interest) => (
                   <span
                     key={interest}
-                    className="rounded-full border border-border-subtle px-2.5 py-0.5 text-[11px] text-body"
+                    className="glass-pill-muted rounded-full px-2.5 py-0.5 font-mono text-[11px]"
                   >
                     {interest}
                   </span>
@@ -178,7 +178,7 @@ export function AboutTabs() {
               {PROFILE.approach.map((stage) => (
                 <li
                   key={stage.number}
-                  className="flex flex-col justify-between gap-2 rounded-2xl border border-border-subtle bg-surface p-4"
+                  className="glass-subcard flex flex-col justify-between gap-2 rounded-2xl p-4"
                 >
                   <span className="font-mono text-xs font-semibold text-accent">
                     {stage.number}

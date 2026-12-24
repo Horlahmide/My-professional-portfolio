@@ -24,7 +24,7 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
 
   const tabs: { id: CaseStudyTab; label: string }[] = [
     { id: "overview", label: "Overview" },
-    { id: "engineering", label: "Features & Decisions" },
+    { id: "engineering", label: "Engineering" },
     {
       id: "stack",
       label: hasContributions ? "Stack & Role" : "Tech Stack",
@@ -125,7 +125,7 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
             role="tablist"
             aria-label="Case study sections"
             onKeyDown={handleTabKeyDown}
-            className="flex flex-wrap items-center gap-1.5"
+            className="glass-tablist inline-flex flex-wrap items-center gap-1 self-start rounded-full p-1"
           >
             {tabs.map((tab) => {
               const selected = activeTab === tab.id;
@@ -138,10 +138,10 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
                   aria-selected={selected}
                   aria-controls={`case-panel-${tab.id}`}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`min-h-10 cursor-pointer rounded-full px-3.5 py-2 text-xs font-medium transition-all sm:min-h-0 sm:py-1.5 ${
+                  className={`min-h-10 cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium sm:min-h-0 sm:px-3.5 ${
                     selected
-                      ? "glass-btn-primary"
-                      : "glass-btn-secondary text-muted hover:text-ink"
+                      ? "glass-tab-active font-semibold"
+                      : "glass-tab"
                   }`}
                 >
                   {tab.label}
@@ -244,11 +244,17 @@ export function CaseStudyView({ project, previous, next }: CaseStudyViewProps) {
                   <h2 className="font-mono text-[11px] uppercase tracking-wider text-accent">
                     Technology Stack &amp; Roles
                   </h2>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div
+                    className={`grid grid-cols-1 gap-2.5 ${
+                      project.stackRoles.length === 2
+                        ? "sm:grid-cols-2"
+                        : "sm:grid-cols-3"
+                    }`}
+                  >
                     {project.stackRoles.map((item) => (
                       <div
                         key={item.name}
-                        className="glass-pill rounded-2xl p-3"
+                        className="glass-subcard rounded-2xl p-3.5"
                       >
                         <p className="font-mono text-[11px] font-semibold text-ink">
                           {item.name}

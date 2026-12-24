@@ -114,10 +114,10 @@ function DockItemWrapper({
       style={{ scale, y }}
       className="group relative flex h-11 w-11 shrink-0 origin-bottom items-center justify-center will-change-transform sm:h-10 sm:w-10"
     >
-      {/* Top Tooltip (desktop hover & keyboard focus) */}
+      {/* Top Tooltip (desktop hover & keyboard focus-visible only) */}
       <span
         role="tooltip"
-        className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 translate-y-1.5 scale-95 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-medium text-canvas opacity-0 shadow-md transition-all duration-150 sm:group-hover:translate-y-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 translate-y-1.5 scale-95 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-medium text-canvas opacity-0 shadow-md transition-all duration-150 sm:group-hover:translate-y-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:scale-100 group-has-[:focus-visible]:opacity-100"
       >
         {label}
       </span>

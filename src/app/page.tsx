@@ -41,7 +41,7 @@ export default function HomePage() {
       </div>
 
       {/* Subtle Bottom Proof Strip */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4 text-xs">
+      <div className="mb-2 mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4 text-xs sm:mb-8">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
           <span className="font-mono uppercase tracking-wider text-muted">
             Core Stack

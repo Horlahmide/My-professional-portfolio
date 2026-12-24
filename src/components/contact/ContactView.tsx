@@ -21,7 +21,7 @@ export function ContactView() {
             <p className="font-mono text-xs uppercase tracking-widest text-accent">
               Contact
             </p>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               {PROFILE.contact.heading}
             </h1>
             <p className="text-xs leading-relaxed text-body sm:text-sm">

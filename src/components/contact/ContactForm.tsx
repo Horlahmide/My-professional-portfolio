@@ -5,7 +5,12 @@ import { useRef, useState } from "react";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { contactSchema } from "@/lib/validation/contact";
 
-type SubmitStatus = "idle" | "submitting" | "success" | "error";
+type SubmitStatus =
+  | "idle"
+  | "submitting"
+  | "success"
+  | "validation-error"
+  | "submit-error";
 
 interface FieldErrors {
   name?: string;
@@ -55,7 +60,7 @@ export function ContactForm() {
         }
       }
       setFieldErrors(nextErrors);
-      setStatus("error");
+      setStatus("validation-error");
       setStatusMessage("Please fix the highlighted fields before sending.");
       return;
     }
@@ -82,7 +87,7 @@ export function ContactForm() {
         if (data.fieldErrors) {
           setFieldErrors(data.fieldErrors);
         }
-        setStatus("error");
+        setStatus(data.fieldErrors ? "validation-error" : "submit-error");
         setStatusMessage(
           data.error ?? "Unable to send your message. Please try again.",
         );
@@ -101,7 +106,7 @@ export function ContactForm() {
         data.message ?? "Message sent! Thank you — I'll get back to you soon.",
       );
     } catch {
-      setStatus("error");
+      setStatus("submit-error");
       setStatusMessage(
         "Network error while sending. Your message is preserved — please retry.",
       );
@@ -155,7 +160,7 @@ export function ContactForm() {
               className="glass-input min-h-11 w-full rounded-xl px-3.5 py-2 text-xs sm:min-h-0 sm:text-sm"
             />
             {fieldErrors.name && (
-              <p id="err-name" className="text-[11px] text-red-500 dark:text-red-400">
+              <p id="err-name" className="text-[11px] text-red-600 dark:text-rose-300">
                 {fieldErrors.name}
               </p>
             )}
@@ -190,7 +195,7 @@ export function ContactForm() {
               className="glass-input min-h-11 w-full rounded-xl px-3.5 py-2 text-xs sm:min-h-0 sm:text-sm"
             />
             {fieldErrors.email && (
-              <p id="err-email" className="text-[11px] text-red-500 dark:text-red-400">
+              <p id="err-email" className="text-[11px] text-red-600 dark:text-rose-300">
                 {fieldErrors.email}
               </p>
             )}
@@ -225,7 +230,7 @@ export function ContactForm() {
             className="glass-input min-h-11 w-full rounded-xl px-3.5 py-2 text-xs sm:min-h-0 sm:text-sm"
           />
           {fieldErrors.subject && (
-            <p id="err-subject" className="text-[11px] text-red-500 dark:text-red-400">
+            <p id="err-subject" className="text-[11px] text-red-600 dark:text-rose-300">
               {fieldErrors.subject}
             </p>
           )}
@@ -259,7 +264,7 @@ export function ContactForm() {
             className="glass-input w-full resize-none rounded-xl px-3.5 py-2 text-xs sm:text-sm"
           />
           {fieldErrors.message && (
-            <p id="err-message" className="text-[11px] text-red-500 dark:text-red-400">
+            <p id="err-message" className="text-[11px] text-red-600 dark:text-rose-300">
               {fieldErrors.message}
             </p>
           )}
@@ -277,10 +282,10 @@ export function ContactForm() {
                 {statusMessage}
               </p>
             )}
-            {status === "error" && (
+            {(status === "validation-error" || status === "submit-error") && (
               <p
                 role="alert"
-                className="font-medium text-red-600 dark:text-red-400"
+                className="font-medium text-red-600 dark:text-rose-300"
               >
                 {statusMessage}
               </p>
@@ -305,7 +310,9 @@ export function ContactForm() {
               </>
             ) : (
               <>
-                <span>{status === "error" ? "Retry Send" : "Send Message"}</span>
+                <span>
+                  {status === "submit-error" ? "Retry Send" : "Send Message"}
+                </span>
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
               </>
             )}

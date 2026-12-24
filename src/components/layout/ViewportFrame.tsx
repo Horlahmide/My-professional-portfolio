@@ -17,7 +17,7 @@ export function ViewportFrame({ children }: ViewportFrameProps) {
 
       <main
         id="main-content"
-        className="relative z-10 flex min-h-0 flex-1 flex-col px-5 pb-24 pt-2 sm:px-10 sm:pb-24 sm:pt-3"
+        className="relative z-10 flex min-h-0 flex-1 flex-col px-5 pb-28 pt-2 sm:px-10 sm:pb-28 sm:pt-3"
       >
         <PageTransition>{children}</PageTransition>
       </main>
